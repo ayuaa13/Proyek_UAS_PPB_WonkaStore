@@ -1,0 +1,14 @@
+.dart_tool/
+.packages
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+.idea/
+*.iml
+.DS_Store
+android/.gradle/
+android/local.properties
+web/sqlite3.wasm
+web/sqflite_sw.js

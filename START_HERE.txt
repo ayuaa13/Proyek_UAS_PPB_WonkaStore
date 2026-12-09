@@ -1,0 +1,14 @@
+WONKA STORE - QUICK START
+
+1. Ekstrak ZIP, lalu buka folder wonka_store_project di Android Studio.
+2. Buka Terminal pada folder proyek.
+3. Jalankan:
+   flutter pub get
+   dart run sqflite_common_ffi_web:setup
+   flutter run -d chrome --web-port=8080
+
+LOGIN DEMO
+Admin : admin@wonka.com / admin123
+User  : user@wonka.com / user123
+
+BACA README.md UNTUK PENJELASAN FITUR, DATABASE, API, DAN CARA UJI.
