@@ -26,7 +26,10 @@ void main() {
 
   group('Region API mapping', () {
     test('maps API code and name to a domain region', () {
-      final region = RegionApiModel.fromJson({'id': '64', 'name': 'Kalimantan Timur'}).toEntity();
+      final region = RegionApiModel.fromJson({
+        'id': '64',
+        'name': 'Kalimantan Timur',
+      }).toEntity();
       expect(region.code, '64');
       expect(region.name, 'Kalimantan Timur');
     });
@@ -37,18 +40,24 @@ void main() {
       const details = CheckoutDetails(
         phone: '08123456789',
         addressLine: 'Jl. Wonka No. 8',
-        provinceCode: '64', provinceName: 'Kalimantan Timur',
-        regencyCode: '6472', regencyName: 'Kota Samarinda',
-        districtCode: '6472010', districtName: 'Samarinda Ulu',
-        villageCode: '6472010001', villageName: 'Air Hitam',
+        provinceCode: '64',
+        provinceName: 'Kalimantan Timur',
+        regencyCode: '6472',
+        regencyName: 'Kota Samarinda',
+        districtCode: '6472010',
+        districtName: 'Samarinda Ulu',
+        villageCode: '6472010001',
+        villageName: 'Air Hitam',
         paymentMethod: 'COD – Bayar di Tempat',
       );
-      expect(details.fullAddress, 'Jl. Wonka No. 8, Air Hitam, Samarinda Ulu, Kota Samarinda, Kalimantan Timur');
+      expect(
+        details.fullAddress,
+        'Jl. Wonka No. 8, Air Hitam, Samarinda Ulu, Kota Samarinda, Kalimantan Timur',
+      );
     });
   });
 
   group('Voucher calculation', () {
-
     final percentVoucher = StoreVoucher(
       code: 'WONKA10',
       title: 'Sweet Welcome',
@@ -98,11 +107,13 @@ void main() {
         longitude: 117.1537,
       );
 
-      expect(order.fullShippingAddress, 'Jl. Cokelat No. 8, Air Hitam, Samarinda Ulu, Kota Samarinda, Kalimantan Timur');
+      expect(
+        order.fullShippingAddress,
+        'Jl. Cokelat No. 8, Air Hitam, Samarinda Ulu, Kota Samarinda, Kalimantan Timur',
+      );
       expect(order.phone, '081234567890');
       expect(order.paymentMethod, 'COD – Bayar di Tempat');
       expect(order.latitude, -0.5021);
     });
   });
-
 }

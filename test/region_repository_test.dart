@@ -17,20 +17,25 @@ void main() {
   group('RegionRepositoryImpl', () {
     test('returns REST data and stores a local cache copy', () async {
       final cache = MemoryRegionCache();
-      final client = MockClient((request) async => http.Response(
-            jsonEncode([
-              {'id': '64', 'name': 'Kalimantan Timur'},
-            ]),
-            200,
-            headers: {'content-type': 'application/json'},
-          ));
+      final client = MockClient(
+        (request) async => http.Response(
+          jsonEncode([
+            {'id': '64', 'name': 'Kalimantan Timur'},
+          ]),
+          200,
+          headers: {'content-type': 'application/json'},
+        ),
+      );
       final service = RegionApiService(client: client);
       final repository = RegionRepositoryImpl(service, cache: cache);
 
       final result = await repository.getProvinces();
 
       expect(result, isA<Success<List<Region>>>());
-      expect((result as Success<List<Region>>).data.single.name, 'Kalimantan Timur');
+      expect(
+        (result as Success<List<Region>>).data.single.name,
+        'Kalimantan Timur',
+      );
       expect(cache.savedKeys, contains('provinces'));
       service.dispose();
     });
@@ -73,7 +78,10 @@ void main() {
 
     expect(fake.provinceRequests, 1);
     expect(result, isA<Success<List<Region>>>());
-    expect((result as Success<List<Region>>).data.single.name, 'Kalimantan Timur');
+    expect(
+      (result as Success<List<Region>>).data.single.name,
+      'Kalimantan Timur',
+    );
   });
 }
 
@@ -107,11 +115,14 @@ class FakeRegionRepository implements RegionRepository {
   }
 
   @override
-  Future<Result<List<Region>>> getRegencies(String provinceCode) async => const Success<List<Region>>([]);
+  Future<Result<List<Region>>> getRegencies(String provinceCode) async =>
+      const Success<List<Region>>([]);
 
   @override
-  Future<Result<List<Region>>> getDistricts(String regencyCode) async => const Success<List<Region>>([]);
+  Future<Result<List<Region>>> getDistricts(String regencyCode) async =>
+      const Success<List<Region>>([]);
 
   @override
-  Future<Result<List<Region>>> getVillages(String districtCode) async => const Success<List<Region>>([]);
+  Future<Result<List<Region>>> getVillages(String districtCode) async =>
+      const Success<List<Region>>([]);
 }
