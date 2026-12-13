@@ -383,6 +383,10 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 8),
         TextFormField(
           controller: _loginEmail,
+          style: const TextStyle(
+            color: WonkaTheme.chocolate,
+            fontWeight: FontWeight.w500,
+          ),
           keyboardType: TextInputType.emailAddress,
           decoration: const InputDecoration(
             prefixIcon: Icon(Icons.mail_outline),
@@ -403,6 +407,10 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 8),
         TextFormField(
           controller: _loginPassword,
+          style: const TextStyle(
+            color: WonkaTheme.chocolate,
+            fontWeight: FontWeight.w500,
+          ),
           obscureText: _hidePassword,
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.lock_outline),
@@ -453,6 +461,10 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 8),
         TextFormField(
           controller: _name,
+          style: const TextStyle(
+            color: WonkaTheme.chocolate,
+            fontWeight: FontWeight.w500,
+          ),
           decoration: const InputDecoration(
             prefixIcon: Icon(Icons.person_outline),
             hintText: 'Nama lengkap',
@@ -472,6 +484,10 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 8),
         TextFormField(
           controller: _email,
+          style: const TextStyle(
+            color: WonkaTheme.chocolate,
+            fontWeight: FontWeight.w500,
+          ),
           keyboardType: TextInputType.emailAddress,
           decoration: const InputDecoration(
             prefixIcon: Icon(Icons.mail_outline),
@@ -492,6 +508,10 @@ class _AuthScreenState extends State<AuthScreen> {
         const SizedBox(height: 8),
         TextFormField(
           controller: _password,
+          style: const TextStyle(
+            color: WonkaTheme.chocolate,
+            fontWeight: FontWeight.w500,
+          ),
           obscureText: _hidePassword,
           decoration: const InputDecoration(
             prefixIcon: Icon(Icons.lock_outline),

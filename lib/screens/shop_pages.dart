@@ -1591,6 +1591,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
             const SizedBox(height: 14),
             TextFormField(
               controller: _phoneController,
+              style: const TextStyle(
+                color: WonkaTheme.chocolate,
+                fontWeight: FontWeight.w500,
+              ),
               keyboardType: TextInputType.phone,
               decoration: const InputDecoration(
                 labelText: 'Nomor telepon / WhatsApp',
@@ -1683,6 +1687,10 @@ class _CheckoutPageState extends State<CheckoutPage> {
               ),
             TextFormField(
               controller: _addressController,
+              style: const TextStyle(
+                color: WonkaTheme.chocolate,
+                fontWeight: FontWeight.w500,
+              ),
               minLines: 2,
               maxLines: 3,
               decoration: const InputDecoration(
@@ -1748,6 +1756,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
             const SizedBox(height: 11),
             DropdownButtonFormField<String>(
               initialValue: _paymentMethod,
+              style: const TextStyle(
+                color: WonkaTheme.chocolate,
+                fontWeight: FontWeight.w600,
+              ),
+              dropdownColor: WonkaTheme.paper,
               decoration: const InputDecoration(
                 prefixIcon: Icon(Icons.payments_outlined),
                 labelText: 'Pilih metode pembayaran',
@@ -1785,6 +1798,11 @@ class _CheckoutPageState extends State<CheckoutPage> {
     required ValueChanged<Region?> onChanged,
     bool enabled = true,
   }) => DropdownButtonFormField<Region>(
+    style: const TextStyle(
+      color: WonkaTheme.chocolate,
+      fontWeight: FontWeight.w600,
+    ),
+    dropdownColor: WonkaTheme.paper,
     initialValue: options.any((region) => region.code == value?.code)
         ? value
         : null,
