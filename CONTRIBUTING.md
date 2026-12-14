@@ -31,7 +31,6 @@ Setelah versi siap diuji:
 git tag -a v1.3.1 -m "Wonka Store 1.3.1"
 git push origin v1.3.1
 ```
-
 Workflow `Build and publish Wonka Store` akan membuat APK release dan paket web lalu mengunggah keduanya ke GitHub Releases.
 
 ## Kunci upload Android

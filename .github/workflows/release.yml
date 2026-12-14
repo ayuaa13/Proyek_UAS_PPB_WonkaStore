@@ -76,3 +76,4 @@ jobs:
           files: |
             build/app/outputs/flutter-apk/app-release.apk
             build/wonka-store-web.zip
+

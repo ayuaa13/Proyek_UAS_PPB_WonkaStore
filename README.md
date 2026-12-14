@@ -50,7 +50,6 @@ Pendaftaran melalui aplikasi hanya membuat akun **user**. Akun admin demo dibuat
 ## Cara menjalankan di Android Studio (Chrome)
 
 ### 1. Persiapan
-
 Pastikan sudah memasang Flutter SDK, Android Studio dengan plugin Flutter dan Dart, serta Google Chrome. Verifikasi melalui terminal:
 
 ```bash

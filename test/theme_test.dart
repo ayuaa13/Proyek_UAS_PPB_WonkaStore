@@ -19,3 +19,4 @@ void main() {
     expect(theme.scaffoldBackgroundColor, const Color(0xFF211A17));
   });
 }
+

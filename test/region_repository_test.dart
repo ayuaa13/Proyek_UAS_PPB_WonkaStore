@@ -126,3 +126,4 @@ class FakeRegionRepository implements RegionRepository {
   Future<Result<List<Region>>> getVillages(String districtCode) async =>
       const Success<List<Region>>([]);
 }
+
