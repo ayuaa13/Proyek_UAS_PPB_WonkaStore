@@ -232,3 +232,5 @@ class StoreViewModel extends ChangeNotifier {
   int unitsFor(List<StoreOrder> list) =>
       list.fold(0, (sum, order) => sum + order.itemCount);
 }
+
+//

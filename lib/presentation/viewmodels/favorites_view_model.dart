@@ -21,3 +21,5 @@ class FavoritesViewModel extends ChangeNotifier {
     super.dispose();
   }
 }
+
+//
