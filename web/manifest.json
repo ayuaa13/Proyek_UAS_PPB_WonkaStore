@@ -1,0 +1,10 @@
+{
+  "name": "Wonka Store",
+  "short_name": "Wonka",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#FAF7F1",
+  "theme_color": "#472820",
+  "description": "A world of chocolate and wonder.",
+  "orientation": "portrait-primary"
+}

@@ -1,0 +1,79 @@
+name: Build and publish Wonka Store
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      WONKA_CATALOG_API: ${{ vars.WONKA_CATALOG_API }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Resolve dependencies and web SQLite assets
+        run: |
+          flutter pub get
+          dart run sqflite_common_ffi_web:setup
+
+      - name: Prepare Android project
+        run: bash scripts/prepare_android.sh
+
+      - name: Configure upload key (when repository secrets are present)
+        if: ${{ env.ANDROID_KEYSTORE_BASE64 != '' }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/upload-keystore.jks
+          cat > android/key.properties <<EOF_KEY
+          storePassword=$ANDROID_KEYSTORE_PASSWORD
+          keyPassword=$ANDROID_KEY_PASSWORD
+          keyAlias=$ANDROID_KEY_ALIAS
+          storeFile=upload-keystore.jks
+          EOF_KEY
+
+      - name: Build signed Android APK
+        run: |
+          flutter build apk --release \
+            --dart-define=APP_ENV=production \
+            --dart-define=APP_VERSION="$GITHUB_REF_NAME" \
+            --dart-define=WONKA_CATALOG_API="$WONKA_CATALOG_API"
+
+      - name: Build responsive web release
+        run: |
+          flutter build web --release \
+            --base-href "/${{ github.event.repository.name }}/" \
+            --dart-define=APP_ENV=production \
+            --dart-define=APP_VERSION="$GITHUB_REF_NAME" \
+            --dart-define=WONKA_CATALOG_API="$WONKA_CATALOG_API"
+          cd build/web && zip -qr ../wonka-store-web.zip .
+
+      - name: Publish APK and web bundle to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/wonka-store-web.zip
+
