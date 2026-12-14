@@ -41,6 +41,7 @@ class ProfileViewModel extends ChangeNotifier {
             ? (result.failure as Failure).message
             : 'Foto tidak dapat dipilih.';
       }
+
       return false;
     } catch (error) {
       message = 'Foto profil gagal disimpan. ($error)';

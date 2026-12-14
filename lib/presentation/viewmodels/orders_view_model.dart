@@ -7,6 +7,7 @@ class OrdersViewModel extends ChangeNotifier {
   OrdersViewModel(this._store) {
     _store.addListener(_relay);
   }
+
   final StoreViewModel _store;
   void _relay() => notifyListeners();
   List<StoreOrder> get orders => _store.myOrders;

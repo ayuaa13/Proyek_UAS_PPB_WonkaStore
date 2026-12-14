@@ -8,6 +8,7 @@ class HomeViewModel extends ChangeNotifier {
   HomeViewModel(this._store) {
     _store.addListener(_relay);
   }
+
   final StoreViewModel _store;
   void _relay() => notifyListeners();
   List<Product> get featuredProducts => _store.products.take(4).toList();

@@ -31,6 +31,7 @@ class ThemeViewModel extends ChangeNotifier {
       (mode) => mode.name == savedMode,
       orElse: () => ThemeMode.system,
     );
+
     if (savedSeed != null) {
       final candidate = Color(savedSeed);
       if (availableSeedColors.contains(candidate)) _seedColor = candidate;

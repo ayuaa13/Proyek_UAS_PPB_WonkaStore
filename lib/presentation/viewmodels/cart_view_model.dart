@@ -7,6 +7,7 @@ class CartViewModel extends ChangeNotifier {
   CartViewModel(this._store) {
     _store.addListener(_relay);
   }
+
   final StoreViewModel _store;
   void _relay() => notifyListeners();
   Map<String, int> get cart => _store.cart;

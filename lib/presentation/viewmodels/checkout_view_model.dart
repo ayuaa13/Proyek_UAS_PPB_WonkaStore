@@ -73,6 +73,7 @@ class CheckoutViewModel extends ChangeNotifier {
           saved.regencyName,
         );
       }
+
       if (selectedRegency != null) {
         await _loadDistricts(selectedRegency!.code);
         selectedDistrict = _find(
@@ -81,6 +82,7 @@ class CheckoutViewModel extends ChangeNotifier {
           saved.districtName,
         );
       }
+
       if (selectedDistrict != null) {
         await _loadVillages(selectedDistrict!.code);
         selectedVillage = _find(villages, saved.villageCode, saved.villageName);

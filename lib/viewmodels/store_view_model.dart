@@ -63,6 +63,7 @@ class StoreViewModel extends ChangeNotifier {
       if (sessionId != null) {
         currentUser = await _repository.userById(sessionId);
       }
+
       await refresh();
     } catch (error) {
       errorMessage = 'Aplikasi gagal memuat data: $error';

@@ -7,6 +7,7 @@ class FavoritesViewModel extends ChangeNotifier {
   FavoritesViewModel(this._store) {
     _store.addListener(_relay);
   }
+
   final StoreViewModel _store;
   void _relay() => notifyListeners();
   Set<String> get ids => _store.favorites;
