@@ -63,3 +63,4 @@ class RegionRepositoryImpl implements RegionRepository {
   Future<Result<List<Region>>> getVillages(String districtCode) =>
       _map('villages:$districtCode', () => service.getVillages(districtCode));
 }
+

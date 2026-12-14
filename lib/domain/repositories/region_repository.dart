@@ -7,3 +7,4 @@ abstract class RegionRepository {
   Future<Result<List<Region>>> getDistricts(String regencyCode);
   Future<Result<List<Region>>> getVillages(String districtCode);
 }
+

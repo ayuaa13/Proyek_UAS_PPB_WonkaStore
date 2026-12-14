@@ -11,3 +11,4 @@ class DeviceLocation {
   String get coordinateLabel =>
       '${latitude.toStringAsFixed(6)}, ${longitude.toStringAsFixed(6)}';
 }
+

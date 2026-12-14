@@ -35,3 +35,4 @@ abstract interface class StoreRepositoryContract {
     required CheckoutDetails details,
   });
 }
+

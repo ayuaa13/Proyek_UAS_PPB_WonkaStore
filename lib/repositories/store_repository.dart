@@ -393,6 +393,7 @@ class StoreRepository implements domain.StoreRepositoryContract {
     return rows.map(StoreOrder.fromMap).toList();
   }
 
+
   @override
   Future<void> checkout(
     int userId, {

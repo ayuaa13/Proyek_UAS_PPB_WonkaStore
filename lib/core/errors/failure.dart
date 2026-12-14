@@ -14,3 +14,4 @@ class PermissionFailure extends Failure {
 class DeviceFailure extends Failure {
   const DeviceFailure(super.message);
 }
+

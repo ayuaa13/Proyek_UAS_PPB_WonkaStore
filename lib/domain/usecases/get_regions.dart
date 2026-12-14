@@ -22,6 +22,7 @@ class GetDistricts {
       repository.getDistricts(regencyCode);
 }
 
+
 class GetVillages {
   const GetVillages(this.repository);
   final RegionRepository repository;

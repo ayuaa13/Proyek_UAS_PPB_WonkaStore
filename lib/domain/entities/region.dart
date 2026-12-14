@@ -10,3 +10,4 @@ class Region {
   @override
   int get hashCode => code.hashCode;
 }
+

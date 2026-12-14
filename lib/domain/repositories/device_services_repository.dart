@@ -7,3 +7,4 @@ abstract class DeviceServicesRepository {
   Future<Result<DeviceLocation>> getCurrentLocation();
   Future<Result<Uint8List?>> pickProfilePhoto({required bool useCamera});
 }
+

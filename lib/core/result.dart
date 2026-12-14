@@ -11,3 +11,4 @@ class Failed<T> extends Result<T> {
   const Failed(this.failure);
   final Object failure;
 }
+
