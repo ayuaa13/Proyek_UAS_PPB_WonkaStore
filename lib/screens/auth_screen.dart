@@ -512,6 +512,7 @@ class _AuthScreenState extends State<AuthScreen> {
             color: WonkaTheme.chocolate,
             fontWeight: FontWeight.w500,
           ),
+
           obscureText: _hidePassword,
           decoration: const InputDecoration(
             prefixIcon: Icon(Icons.lock_outline),

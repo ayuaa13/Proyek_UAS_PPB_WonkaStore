@@ -1802,6 +1802,7 @@ class _CheckoutPageState extends State<CheckoutPage> {
       color: WonkaTheme.chocolate,
       fontWeight: FontWeight.w600,
     ),
+
     dropdownColor: WonkaTheme.paper,
     initialValue: options.any((region) => region.code == value?.code)
         ? value

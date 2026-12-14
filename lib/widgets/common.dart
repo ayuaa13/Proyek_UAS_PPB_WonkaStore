@@ -40,6 +40,7 @@ class ProductImage extends StatelessWidget {
         errorBuilder: (_, _, _) => _fallback(),
       );
     }
+
     return Image.asset(
       source,
       width: width,

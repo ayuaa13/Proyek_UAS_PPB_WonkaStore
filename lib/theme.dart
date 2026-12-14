@@ -205,6 +205,7 @@ class WonkaTheme {
           ),
         ),
       ),
+
       chipTheme: ChipThemeData(
         backgroundColor: const Color(0xFF44352D),
         selectedColor: const Color(0xFF6C503C),

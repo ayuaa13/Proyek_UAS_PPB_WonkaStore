@@ -34,6 +34,7 @@ class _StoreShellState extends State<StoreShell> {
     _NavItem('Favorit', Icons.favorite_border, Icons.favorite),
     _NavItem('Akun', Icons.person_outline, Icons.person),
   ];
+
   static const _adminItems = [
     _NavItem('Ringkasan', Icons.grid_view_outlined, Icons.grid_view_rounded),
     _NavItem('Stok produk', Icons.inventory_2_outlined, Icons.inventory_2),

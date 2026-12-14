@@ -912,6 +912,7 @@ class _AdminVoucherCard extends StatelessWidget {
                   fontSize: 15,
                 ),
               ),
+
               Switch.adaptive(
                 value: voucher.isActive,
                 activeThumbColor: WonkaTheme.gold,

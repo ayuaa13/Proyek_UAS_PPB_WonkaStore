@@ -36,6 +36,7 @@ class AboutPage extends StatelessWidget {
                               color: WonkaTheme.chocolate,
                             ),
                       ),
+
                       const SizedBox(height: 6),
                       const Text(
                         'Aplikasi simulasi toko cokelat dengan katalog, keranjang, voucher, checkout, dan panel admin.',
