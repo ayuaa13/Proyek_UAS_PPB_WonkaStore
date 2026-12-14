@@ -130,3 +130,4 @@ class _RegionApiSource {
   final bool usesJsonFiles;
   final bool compactDottedCodes;
 }
+

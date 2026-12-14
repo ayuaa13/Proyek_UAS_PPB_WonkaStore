@@ -66,3 +66,4 @@ class CatalogApiService {
 
   void dispose() => _client.close();
 }
+

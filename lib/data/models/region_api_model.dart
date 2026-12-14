@@ -15,3 +15,4 @@ class RegionApiModel {
 
   Region toEntity() => Region(code: code, name: name);
 }
+
