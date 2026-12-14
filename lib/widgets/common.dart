@@ -369,3 +369,4 @@ void showCartCountNotification(BuildContext context, int count) {
     ),
   );
 }
+// updated
